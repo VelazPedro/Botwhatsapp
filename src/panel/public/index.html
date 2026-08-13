@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel del asistente</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Panel del asistente</h1>
+        <p class="subtitle">Solo accesible desde esta PC (127.0.0.1)</p>
+      </div>
+      <div class="status">
+        <span id="wa-status" class="badge">…</span>
+        <button id="refresh" type="button">Actualizar</button>
+      </div>
+    </header>
+
+    <section id="auth" class="card hidden">
+      <h2>Token del panel</h2>
+      <p>Pegá el valor de <code>SETTINGS_PANEL_TOKEN</code> del archivo <code>.env</code>.</p>
+      <form id="auth-form">
+        <input id="token-input" type="password" autocomplete="off" placeholder="token" required />
+        <button type="submit">Entrar</button>
+      </form>
+      <p id="auth-error" class="error"></p>
+    </section>
+
+    <main id="app" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="comandos">Comandos</button>
+        <button class="tab" data-tab="funcionalidades">Funcionalidades</button>
+        <button class="tab" data-tab="pendientes">Pendientes</button>
+        <button class="tab" data-tab="preguntas">Preguntas</button>
+        <button class="tab" data-tab="opciones">Opciones nuevas</button>
+        <button class="tab" data-tab="eventos">Eventos</button>
+      </nav>
+
+      <section class="panel active" data-panel="comandos">
+        <div class="card">
+          <h2>Comandos propios</h2>
+          <form id="custom-command-form" class="grid">
+            <label>Comando <input name="trigger" placeholder="clima" required /></label>
+            <label>Descripción <input name="description" placeholder="opcional" /></label>
+            <label class="full"
+              >Respuesta <textarea name="response" rows="3" required></textarea></label
+            >
+            <button type="submit">Guardar comando</button>
+          </form>
+          <p class="form-error" id="custom-command-error"></p>
+          <table id="custom-commands-table">
+            <thead>
+              <tr>
+                <th>Comando</th>
+                <th>Respuesta</th>
+                <th>Activo</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Comandos del bot</h2>
+          <table id="builtin-commands-table">
+            <thead>
+              <tr>
+                <th>Comando</th>
+                <th>Qué hace</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="funcionalidades">
+        <div class="card">
+          <h2>Activar o desactivar</h2>
+          <ul id="features-list" class="switches"></ul>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="pendientes">
+        <div class="card">
+          <h2>Tareas y recordatorios</h2>
+          <form id="reminder-form" class="grid">
+            <label>Título <input name="title" required /></label>
+            <label>Vencimiento <input name="dueAt" type="datetime-local" /></label>
+            <label class="full">Notas <input name="notes" /></label>
+            <button type="submit">Agregar</button>
+          </form>
+          <p class="form-error" id="reminder-error"></p>
+          <table id="reminders-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Título</th>
+                <th>Vence</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="preguntas">
+        <div class="card">
+          <h2>Puente de decisión</h2>
+          <form id="decision-form" class="grid">
+            <label class="full">Pregunta <input name="question" required /></label>
+            <label>Origen <input name="source" value="panel" required /></label>
+            <label>Opciones (coma) <input name="options" placeholder="si, no" /></label>
+            <button type="submit">Preguntar por WhatsApp</button>
+          </form>
+          <p class="form-error" id="decision-error"></p>
+          <table id="decisions-table">
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Origen</th>
+                <th>Pregunta</th>
+                <th>Estado</th>
+                <th>Respuesta</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="opciones">
+        <div class="card">
+          <h2>Describí una opción nueva</h2>
+          <p class="hint">
+            Escribila en lenguaje natural. Se guarda junto con su versión estructurada
+            (<code>spec</code>) para que el bot la pueda usar.
+          </p>
+          <form id="option-form" class="grid">
+            <label>Nombre <input name="name" required /></label>
+            <label class="full"
+              >Qué querés que haga
+              <textarea name="descriptionRaw" rows="3" required></textarea></label
+            >
+            <label class="full"
+              >Spec (JSON) <textarea name="spec" rows="3" placeholder="{}"></textarea></label
+            >
+            <button type="submit">Guardar opción</button>
+          </form>
+          <p class="form-error" id="option-error"></p>
+          <table id="options-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Activa</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="eventos">
+        <div class="card">
+          <h2>Últimos eventos</h2>
+          <table id="events-table">
+            <thead>
+              <tr>
+                <th>Cuándo</th>
+                <th>Nivel</th>
+                <th>Tipo</th>
+                <th>Mensaje</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

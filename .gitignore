@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------------------
+# CREDENCIALES DE WHATSAPP — NUNCA SUBIR AL REPO
+#
+# data/wa-auth/ contiene las claves de la sesion de Baileys (creds.json y los
+# pre-keys). Quien tenga esos archivos puede leer y enviar mensajes como el
+# usuario, sin escanear ningun QR y sin que WhatsApp avise. No copiarlos a
+# gists, issues, pastebins, adjuntos de soporte ni capturas de pantalla.
+# Si se filtran: cerrar la sesion desde WhatsApp > Dispositivos vinculados y
+# borrar la carpeta local antes de generar una nueva.
+# ---------------------------------------------------------------------------
+data/
+
+# Dependencias y build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Entorno (contiene SETTINGS_PANEL_TOKEN y el numero del usuario)
+.env
+.env.*
+!.env.example
+
+# Base de datos y backups locales
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite.bak
+backups/
+
+# Logs
+*.log
+logs/
+
+# Ajustes locales de la maquina
+.claude/settings.local.json
+
+# Sistema operativo / editores
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
